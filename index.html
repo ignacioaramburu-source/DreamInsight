@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="ChatGPT Image 18 may 2026, 09_38_04.png" type="image/x-icon">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamInsight | Controla tus horas de sueño</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-placeholder">🌙</div>
+            <span class="logo-text">DreamInsight</span>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#mi-sueno">Mi sueño</a>
+            <a href="#estadisticas">Estadísticas</a>
+            <a href="#soluciones">Soluciones</a>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN HERO (INICIO) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>¿Qué intenta decirte <span class="highlight">tu subconsciente</span>?</h1>
+            <p>Registra tus horas de sueño, controla tu descanso y recibe soluciones personalizadas para dormir mejor.</p>
+            <a href="#mi-sueno" class="cta-button">Registrar mi sueño →</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN FORMULARIO MI SUEÑO -->
+    <section id="mi-sueno" class="sleep-form-section">
+        <h2 class="section-title">📝 <span class="highlight">Registra tu sueño</span></h2>
+        <p class="section-subtitle">Cuéntanos cómo dormiste anoche. Así podremos ayudarte mejor.</p>
+
+        <div class="form-container">
+            <form id="sleepForm" class="sleep-form">
+                <!-- Fecha -->
+                <div class="form-group">
+                    <label for="sleepDate">📅 Fecha</label>
+                    <input type="date" id="sleepDate" required>
+                </div>
+
+                <!-- Horas de sueño reales -->
+                <div class="form-group">
+                    <label for="sleepHours">⏱️ Horas reales de sueño</label>
+                    <input type="number" id="sleepHours" step="0.5" min="0" max="24" placeholder="Ej: 6.5" required>
+                    <small>¿Cuántas horas dormiste realmente?</small>
+                </div>
+
+                <!-- Hora de acostarse -->
+                <div class="form-group">
+                    <label for="bedTime">🌙 Hora a la que te acostaste</label>
+                    <input type="time" id="bedTime" required>
+                </div>
+
+                <!-- Hora de levantarse -->
+                <div class="form-group">
+                    <label for="wakeTime">☀️ Hora a la que te levantaste</label>
+                    <input type="time" id="wakeTime" required>
+                </div>
+
+                <!-- Nivel de estrés reciente -->
+                <div class="form-group">
+                    <label for="stressLevel">😟 Nivel de estrés reciente</label>
+                    <select id="stressLevel">
+                        <option value="ninguno">Ninguno - Me siento tranquilo/a</option>
+                        <option value="leve">Leve - Un poco preocupado/a</option>
+                        <option value="moderado">Moderado - He tenido días difíciles</option>
+                        <option value="alto">Alto - Mucha ansiedad o estrés</option>
+                        <option value="muy_alto">Muy alto - Situación complicada</option>
+                    </select>
+                </div>
+
+                <!-- Notas adicionales -->
+                <div class="form-group">
+                    <label for="notes">📝 Notas adicionales</label>
+                    <textarea id="notes" rows="3" placeholder="¿Algo que quieras compartir? ¿Pesadillas? ¿Te despertaste varias veces? ¿Tomaste algo antes de dormir?"></textarea>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">💾 Guardar registro</button>
+                    <button type="button" id="clearDataBtn" class="clear-btn">🗑️ Borrar todos mis datos</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Mensaje de confirmación -->
+        <div id="confirmationMessage" class="confirmation-message" style="display: none;">
+            ✅ ¡Registro guardado correctamente!
+        </div>
+    </section>
+
+    <!-- SECCIÓN CÓMO FUNCIONA -->
+    <section class="how-it-works">
+        <h2 class="section-title">Tu sueño, <span class="highlight">bajo control</span></h2>
+        <p class="section-subtitle">Registra tus horas de descanso, analiza tus patrones y recibe soluciones cuando más lo necesites</p>
+
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">📊</div>
+                <h3>Registra tus horas</h3>
+                <p>Cada día anota cuántas horas dormiste. Nuestro sistema guarda un historial completo de tu descanso.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">📈</div>
+                <h3>Analiza tus patrones</h3>
+                <p>Visualiza gráficos semanales y detecta si estás durmiendo menos de lo recomendado (menos de 7 horas).</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">💡</div>
+                <h3>Soluciones personalizadas</h3>
+                <p>Si detectamos bajas horas de sueño, te mostraremos consejos, rutinas y hábitos para mejorar tu descanso.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN ESTADÍSTICAS (dinámica con JS) -->
+    <section id="estadisticas" class="stats-demo">
+        <h2 class="section-title">📊 Tus estadísticas</h2>
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-number" id="avgSleep">--</div>
+                <div class="stat-label">Horas promedio (últimos 7 días)</div>
+                <div class="stat-badge" id="avgBadge">Esperando datos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="badDays">--</div>
+                <div class="stat-label">Días con menos de 7h de sueño</div>
+                <div class="stat-badge danger" id="badDaysBadge">📉 Registra tu sueño</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRecords">--</div>
+                <div class="stat-label">Registros totales</div>
+                <div class="stat-badge success" id="recordsBadge">📝 Comienza ahora</div>
+            </div>
+        </div>
+        <p class="stats-note">*Los datos se actualizan cada vez que guardas un registro</p>
+    </section>
+
+    <!-- SECCIÓN SOLUCIONES PERSONALIZADAS -->
+    <section id="soluciones" class="solutions-section">
+        <h2 class="section-title">💡 <span class="highlight">Soluciones personalizadas</span></h2>
+        <p class="section-subtitle" id="solutionsSubtitle">Basadas en tus horas de sueño y nivel de estrés</p>
+
+        <div id="solutionsContainer" class="solutions-grid">
+            <div class="loading-solutions">Completa el formulario arriba para ver recomendaciones personalizadas</div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2025 DreamInsight — Controla tus horas de sueño, mejora tu vida 🌙</p>
+        <p class="footer-small">Todos los datos se guardan solo en tu navegador (localStorage)</p>
+    </footer>
+
+    <script src="java.js"></script>
+</body>
+</html>
